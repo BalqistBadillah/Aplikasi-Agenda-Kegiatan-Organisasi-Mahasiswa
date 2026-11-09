@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail &amp; Pendaftaran • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
+    <div class="user"><strong>Raka Alfareza</strong><span>Anggota • Fakultas Teknik</span></div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab active" href="jadwal.html">Jadwal Kegiatan</a>
+    <a class="tab" href="login.html">Keluar</a>
+  </nav>
+
+  <main class="page">
+    <div class="back"><a class="btn" href="jadwal.html">Kembali ke Jadwal</a></div>
+
+    <h2>Detail &amp; Pendaftaran</h2>
+    <p class="sub">Lihat rincian kegiatan dan pilih untuk mendaftar sebagai peserta.</p>
+
+    <section class="card">
+      <h3>Bakti sosial kampus</h3>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">Tanggal</div><div class="v">24 Okt 2026</div></div>
+        <div class="kv"><div class="k">Jam Mulai</div><div class="v">08.00 WIB</div></div>
+        <div class="kv"><div class="k">Jam Selesai</div><div class="v">11.00 WIB</div></div>
+        <div class="kv"><div class="k">Kategori</div><div class="v">Pengabdian</div></div>
+        <div class="kv"><div class="k">Lokasi</div><div class="v">Belakang Padang</div></div>
+        <div class="kv"><div class="k">Status Kegiatan</div><div class="v">Terjadwal</div></div>
+        <div class="kv wide"><div class="k">Penanggung Jawab</div><div class="v na">Belum tersedia pada data kegiatan.</div></div>
+        <div class="kv wide"><div class="k">Keterangan</div><div class="v na">Keterangan tambahan belum tersedia pada data kegiatan.</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Pendaftaran Peserta (Opsional)</h3>
+      <p class="sub">Anda dapat melihat jadwal tanpa mendaftar. Pendaftaran hanya tersedia pada kegiatan yang dibuka.</p>
+      <div class="info">Contoh tampilan saat pendaftaran dibuka. Formulir belum dikirim.</div>
+
+      <form action="detail.html" method="get">
+        <div class="grid-2">
+          <div class="field">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda">
+          </div>
+          <div class="field">
+            <label for="nim">NIM</label>
+            <input type="text" id="nim" name="nim" placeholder="Masukkan NIM Anda" inputmode="numeric">
+          </div>
+        </div>
+        <p class="sub" style="margin-bottom:12px">Pendaftaran hanya menjadikan Anda peserta dan tidak memberikan akses untuk mengelola kegiatan.</p>
+        <button class="btn primary" type="submit">Daftar sebagai Peserta</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

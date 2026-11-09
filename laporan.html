@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
+    <div class="user"><strong>Balqist Badillah</strong><span>Pengurus • BEM Fakultas Teknik</span></div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab" href="dashboard.html">Dashboard</a>
+    <a class="tab" href="kategori.html">Kategori Kegiatan</a>
+    <a class="tab" href="agenda.html">Agenda Kegiatan</a>
+    <a class="tab active" href="laporan.html">Laporan</a>
+    <a class="tab" href="login.html">Keluar</a>
+  </nav>
+
+  <main class="page">
+    <h2>Laporan</h2>
+    <p class="sub">Lihat rekap jumlah kegiatan organisasi berdasarkan kategori dan status pelaksanaan.</p>
+
+    <section class="card">
+      <h3>Rekap kategori dan status</h3>
+      <p class="sub">Jumlah kegiatan tersimpan pada periode aktif. Satu kegiatan dihitung dalam satu kategori dan satu status.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Kategori Kegiatan</th>
+              <th class="c">Terjadwal</th>
+              <th class="c">Berlangsung</th>
+              <th class="c">Selesai</th>
+              <th class="c">Total Jumlah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Rapat</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">2</td></tr>
+            <tr><td>Seminar</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">2</td></tr>
+            <tr><td>Pelatihan</td><td class="c">0</td><td class="c">1</td><td class="c">0</td><td class="c">1</td></tr>
+            <tr><td>Pengabdian</td><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c">1</td></tr>
+            <tr class="total"><td>Total</td><td class="c">3</td><td class="c">1</td><td class="c">2</td><td class="c">6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

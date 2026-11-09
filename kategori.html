@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kategori Kegiatan • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
+    <div class="user"><strong>Balqist Badillah</strong><span>Pengurus • BEM Fakultas Teknik</span></div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab" href="dashboard.html">Dashboard</a>
+    <a class="tab active" href="kategori.html">Kategori Kegiatan</a>
+    <a class="tab" href="agenda.html">Agenda Kegiatan</a>
+    <a class="tab" href="laporan.html">Laporan</a>
+    <a class="tab" href="login.html">Keluar</a>
+  </nav>
+
+  <main class="page">
+    <h2>Kategori Kegiatan</h2>
+    <p class="sub">Kelola kategori untuk mengelompokkan agenda organisasi mahasiswa.</p>
+
+    <section class="card">
+      <h3>Daftar kategori</h3>
+      <p class="sub">Empat kategori digunakan pada agenda kegiatan Oktober 2026.</p>
+
+      <form action="kategori.html" method="get">
+        <div class="field">
+          <label for="cari">Cari Kategori</label>
+          <div class="row">
+            <input class="grow" type="text" id="cari" name="cari" placeholder="Masukkan nama atau keterangan kategori">
+            <button class="btn" type="submit">Cari</button>
+            <a class="btn" href="kategori.html">Reset</a>
+            <a class="btn primary" href="#form-kategori">Tambah Kategori</a>
+          </div>
+        </div>
+      </form>
+
+      <p class="count">Menampilkan 4 dari 4 kategori.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th style="width:30%">Nama Kategori</th><th>Keterangan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rapat</td><td>Koordinasi, perencanaan, dan evaluasi pengurus.</td></tr>
+            <tr><td>Seminar</td><td>Diskusi dan pemaparan materi bersama narasumber.</td></tr>
+            <tr><td>Pelatihan</td><td>Pengembangan keterampilan anggota organisasi.</td></tr>
+            <tr><td>Pengabdian</td><td>Kegiatan sosial dan pelayanan kepada masyarakat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="form-kategori">
+      <h3>Tambah / Edit Kategori</h3>
+      <p class="sub">Mode Edit • Kategori terpilih: Seminar. Formulir dipisahkan dari daftar kategori.</p>
+
+      <form action="kategori.html" method="get">
+        <div class="grid-2 wide-right">
+          <div class="field">
+            <label for="nama">Nama Kategori</label>
+            <input type="text" id="nama" name="nama" value="Seminar">
+          </div>
+          <div class="field">
+            <label for="ket">Keterangan</label>
+            <textarea id="ket" name="ket">Diskusi dan pemaparan materi bersama narasumber.</textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Simpan</button>
+          <a class="btn" href="kategori.html">Batal</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

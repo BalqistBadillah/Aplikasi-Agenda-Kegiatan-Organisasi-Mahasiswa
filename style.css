@@ -1,0 +1,182 @@
+
+:root {
+  --ink: #222;
+  --muted: #666;
+  --line: #777;
+  --line-soft: #ccc;
+  --head: #ececec;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.45;
+}
+h1, h2, h3, p { margin: 0; }
+
+/* ---------- Header & navigasi ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 40px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.topbar h1 { font-size: 22px; font-weight: 600; }
+.user strong { display: block; font-size: 13px; font-weight: 600; }
+.user span { color: var(--muted); font-size: 12px; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 40px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.tab {
+  font-size: 13px;
+  color: var(--ink);
+  border: 1px solid transparent;
+  padding: 9px 16px;
+  text-decoration: none;
+}
+.tab:hover { background: #f5f5f5; }
+.tab.active { background: var(--head); border-color: var(--line); font-weight: 600; }
+
+.page { padding: 28px 40px 60px; }
+.page > h2 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+.sub { color: var(--muted); font-size: 12.5px; }
+.page > .sub { margin-bottom: 22px; }
+
+/* ---------- Kartu ---------- */
+.card { border: 1px solid var(--line); padding: 22px 26px; margin-bottom: 22px; }
+.card > h3 { font-size: 18px; font-weight: 600; margin-bottom: 2px; }
+.card > .sub { margin-bottom: 14px; }
+
+/* ---------- Dashboard ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+.stat { border: 1px solid var(--line); padding: 20px 20px 18px; }
+.stat .label { font-weight: 600; font-size: 13px; }
+.stat .num { font-size: 32px; font-weight: 600; margin: 10px 0 12px; }
+.stat .desc { color: var(--muted); font-size: 12px; }
+
+.nearest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.mini { border: 1px solid var(--line-soft); padding: 14px 14px 12px; }
+.mini .when { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+.mini .name { font-weight: 600; margin-bottom: 4px; }
+.mini .meta { font-size: 12.5px; }
+
+/* ---------- Form ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 12.5px; font-weight: 600; }
+.hint { color: var(--muted); font-size: 11.5px; font-weight: 400; }
+
+input[type="text"], input[type="password"], input[type="date"],
+input[type="time"], select, textarea {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 9px 10px;
+  width: 100%;
+  border-radius: 0;
+}
+textarea { min-height: 84px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #999; }
+::placeholder { color: #999; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.grid-2.wide-right { grid-template-columns: 1fr 2fr; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row .grow { flex: 1 1 260px; width: auto; }
+
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 9px 20px;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 0;
+  text-align: center;
+}
+.btn:hover { background: #f3f3f3; }
+.btn.primary { background: var(--head); font-weight: 600; }
+.btn.primary:hover { background: #e0e0e0; }
+.actions { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+
+.count { color: var(--muted); font-size: 12px; margin: 12px 0; }
+
+/* ---------- Tabel ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th {
+  background: var(--head);
+  text-align: left;
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  white-space: nowrap;
+}
+table.data td { padding: 13px 12px; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
+table.data tr:last-child td { border-bottom: none; }
+table.data td + td, table.data th + th { border-left: 1px solid #eee; }
+table.data .c { text-align: center; }
+table.data tr.total td { font-weight: 700; background: #f7f7f7; }
+table.data tbody tr:hover { background: #fafafa; }
+
+.aksi a { color: var(--ink); }
+.aksi .del { color: #a33; }
+.sep { color: #aaa; margin: 0 6px; }
+
+/* ---------- Detail ---------- */
+.back { margin-bottom: 18px; }
+.kv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 20px; margin: 16px 0 4px; }
+.kv .k { color: var(--muted); font-size: 12px; margin-bottom: 3px; }
+.kv .v { font-weight: 600; }
+.kv.wide { grid-column: 1 / -1; }
+.kv .v.na { font-weight: 400; color: var(--muted); font-style: italic; }
+.info {
+  border: 1px dashed var(--line);
+  background: #fafafa;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 12px 0 16px;
+}
+
+/* ---------- Login & Registrasi ---------- */
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.auth-card { width: 100%; max-width: 420px; border: 1px solid var(--line); padding: 32px 30px; }
+.auth-card .brand { font-size: 17px; font-weight: 600; margin-bottom: 18px; }
+.auth-card h2 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+.auth-card .sub { margin-bottom: 22px; }
+.auth-card .btn { width: 100%; margin-top: 4px; }
+.auth-card .switch { margin-top: 16px; text-align: center; font-size: 13px; }
+.auth-card .switch a { color: var(--ink); font-weight: 600; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .nearest { grid-template-columns: 1fr; }
+  .kv-grid, .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .topbar, .tabs, .page { padding-left: 16px; padding-right: 16px; }
+  .topbar { flex-direction: column; }
+  .topbar h1 { font-size: 18px; }
+  .stats, .grid-2, .grid-2.wide-right, .grid-3, .kv-grid { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
+}

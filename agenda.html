@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda Kegiatan • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
+    <div class="user"><strong>Balqist Badillah</strong><span>Pengurus • BEM Fakultas Teknik</span></div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab" href="dashboard.html">Dashboard</a>
+    <a class="tab" href="kategori.html">Kategori Kegiatan</a>
+    <a class="tab active" href="agenda.html">Agenda Kegiatan</a>
+    <a class="tab" href="laporan.html">Laporan</a>
+    <a class="tab" href="login.html">Keluar</a>
+  </nav>
+
+  <main class="page">
+    <h2>Agenda Kegiatan</h2>
+    <p class="sub">Cari agenda, tambahkan kegiatan, dan perbarui pelaksanaannya melalui daftar di bawah.</p>
+
+    <section class="card" id="form-kegiatan">
+      <h3>Tambah Kegiatan</h3>
+      <p class="sub">Contoh isian belum disimpan. Kegiatan ini belum termasuk dalam 6 kegiatan pada daftar dan laporan.</p>
+
+      <form action="agenda.html" method="get">
+        <div class="grid-2">
+          <div class="field">
+            <label for="nama">Nama Kegiatan</label>
+            <input type="text" id="nama" name="nama" value="Rapat koordinasi panitia">
+          </div>
+          <div class="field">
+            <label for="kategori">Kategori</label>
+            <select id="kategori" name="kategori">
+              <option selected>Rapat</option>
+              <option>Seminar</option>
+              <option>Pelatihan</option>
+              <option>Pengabdian</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal" name="tanggal" value="2026-10-30">
+          </div>
+          <div class="field">
+            <label for="mulai">Waktu Mulai <span class="hint">(WIB)</span></label>
+            <input type="time" id="mulai" name="mulai" value="13:00">
+          </div>
+          <div class="field">
+            <label for="selesai">Waktu Selesai <span class="hint">(WIB)</span></label>
+            <input type="time" id="selesai" name="selesai" value="15:00">
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="lokasi">Lokasi</label>
+            <input type="text" id="lokasi" name="lokasi" value="Ruang BEM">
+          </div>
+          <div class="field">
+            <label for="pj">Penanggung Jawab</label>
+            <input type="text" id="pj" name="pj" value="Balqist Badillah">
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option selected>Terjadwal</option>
+              <option>Berlangsung</option>
+              <option>Selesai</option>
+            </select>
+            <span class="hint">Pilihan: Terjadwal / Berlangsung / Selesai</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ket">Keterangan</label>
+          <textarea id="ket" name="ket">Koordinasi pembagian tugas panitia dan persiapan kebutuhan kegiatan organisasi.</textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Simpan</button>
+          <a class="btn" href="agenda.html">Batal</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Daftar kegiatan</h3>
+      <p class="sub">Kelola seluruh kegiatan pada periode aktif.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Tanggal / Waktu</th><th>Nama Kegiatan</th><th>Kategori</th><th>Lokasi</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>03 Okt 2026<br>09.00–11.00</td><td>Rapat kerja pengurus</td><td>Rapat</td><td>Ruang BEM</td><td>Selesai</td>
+              <td class="aksi"><a href="#form-kegiatan">Edit</a><span class="sep">|</span><a class="del" href="agenda.html">Hapus</a></td></tr>
+            <tr><td>10 Okt 2026<br>09.00–12.00</td><td>Seminar kepemimpinan</td><td>Seminar</td><td>Aula Fakultas</td><td>Selesai</td>
+              <td class="aksi"><a href="#form-kegiatan">Edit</a><span class="sep">|</span><a class="del" href="agenda.html">Hapus</a></td></tr>
+            <tr><td>18 Okt 2026<br>08.00–12.00</td><td>Pelatihan desain publikasi</td><td>Pelatihan</td><td>Laboratorium Komputer</td><td>Berlangsung</td>
+              <td class="aksi"><a href="#form-kegiatan">Edit</a><span class="sep">|</span><a class="del" href="agenda.html">Hapus</a></td></tr>
+            <tr><td>21 Okt 2026<br>15.00–16.30</td><td>Rapat evaluasi program</td><td>Rapat</td><td>Ruang BEM</td><td>Terjadwal</td>
+              <td class="aksi"><a href="#form-kegiatan">Edit</a><span class="sep">|</span><a class="del" href="agenda.html">Hapus</a></td></tr>
+            <tr><td>24 Okt 2026<br>08.00–11.00</td><td>Bakti sosial kampus</td><td>Pengabdian</td><td>Belakang Padang</td><td>Terjadwal</td>
+              <td class="aksi"><a href="#form-kegiatan">Edit</a><span class="sep">|</span><a class="del" href="agenda.html">Hapus</a></td></tr>
+            <tr><td>28 Okt 2026<br>09.00–12.00</td><td>Seminar persiapan karier</td><td>Seminar</td><td>Aula Fakultas</td><td>Terjadwal</td>
+              <td class="aksi"><a href="#form-kegiatan">Edit</a><span class="sep">|</span><a class="del" href="agenda.html">Hapus</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

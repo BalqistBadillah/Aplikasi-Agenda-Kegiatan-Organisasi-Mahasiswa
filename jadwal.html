@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jadwal Kegiatan • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
+    <div class="user"><strong>Raka Alfareza</strong><span>Anggota • Fakultas Teknik</span></div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab active" href="jadwal.html">Jadwal Kegiatan</a>
+    <a class="tab" href="login.html">Keluar</a>
+  </nav>
+
+  <main class="page">
+    <h2>Jadwal Kegiatan</h2>
+    <p class="sub">Lihat jadwal dan daftar sebagai peserta pada kegiatan yang dibuka.</p>
+
+    <section class="card">
+      <h3>Cari kegiatan</h3>
+      <form action="jadwal.html" method="get" style="margin-top:14px">
+        <div class="grid-2">
+          <div class="field">
+            <label for="nama">Nama Kegiatan</label>
+            <input type="text" id="nama" name="nama" placeholder="Cari nama kegiatan">
+          </div>
+          <div class="field">
+            <label for="kategori">Kategori</label>
+            <select id="kategori" name="kategori">
+              <option selected>Semua kategori</option>
+              <option>Rapat</option>
+              <option>Seminar</option>
+              <option>Pelatihan</option>
+              <option>Pengabdian</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="dari">Tanggal Mulai</label>
+            <input type="date" id="dari" name="dari">
+          </div>
+          <div class="field">
+            <label for="sampai">Tanggal Selesai</label>
+            <input type="date" id="sampai" name="sampai">
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option selected>Semua status</option>
+              <option>Terjadwal</option>
+              <option>Berlangsung</option>
+              <option>Selesai</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Cari/Filter</button>
+          <a class="btn" href="jadwal.html">Reset</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Daftar kegiatan</h3>
+      <div class="table-wrap" style="margin-top:12px">
+        <table class="data">
+          <thead>
+            <tr><th>Nama Kegiatan</th><th>Tanggal</th><th>Jam Mulai</th><th>Jam Selesai</th><th>Kategori</th><th>Lokasi</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rapat kerja pengurus</td><td>03 Okt 2026</td><td>09.00</td><td>11.00</td><td>Rapat</td><td>Ruang BEM</td><td>Selesai</td><td class="aksi"><a href="detail.html">Lihat Detail</a></td></tr>
+            <tr><td>Seminar kepemimpinan</td><td>10 Okt 2026</td><td>09.00</td><td>12.00</td><td>Seminar</td><td>Aula Fakultas</td><td>Selesai</td><td class="aksi"><a href="detail.html">Lihat Detail</a></td></tr>
+            <tr><td>Pelatihan desain publikasi</td><td>18 Okt 2026</td><td>08.00</td><td>12.00</td><td>Pelatihan</td><td>Laboratorium Komputer</td><td>Berlangsung</td><td class="aksi"><a href="detail.html">Lihat Detail</a></td></tr>
+            <tr><td>Rapat evaluasi program</td><td>21 Okt 2026</td><td>15.00</td><td>16.30</td><td>Rapat</td><td>Ruang BEM</td><td>Terjadwal</td><td class="aksi"><a href="detail.html">Lihat Detail</a></td></tr>
+            <tr><td>Bakti sosial kampus</td><td>24 Okt 2026</td><td>08.00</td><td>11.00</td><td>Pengabdian</td><td>Belakang Padang</td><td>Terjadwal</td><td class="aksi"><a href="detail.html">Lihat Detail</a></td></tr>
+            <tr><td>Seminar persiapan karier</td><td>28 Okt 2026</td><td>09.00</td><td>12.00</td><td>Seminar</td><td>Aula Fakultas</td><td>Terjadwal</td><td class="aksi"><a href="detail.html">Lihat Detail</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
