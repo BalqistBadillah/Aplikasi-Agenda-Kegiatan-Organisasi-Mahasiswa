@@ -1,19 +1,7 @@
 (() => {
-  const storageKey = "pbl.agenda.pengurus";
-  const dateFormat = new Intl.DateTimeFormat("id-ID", {
-    day: "2-digit", month: "short", year: "numeric", timeZone: "UTC",
-  });
-  const readData = () => JSON.parse(localStorage.getItem(storageKey) ?? "{}");
+  const { key, readData, writeData, categories, agendas, categoryName, formatDate, session } = AgendaApp;
+  if (!session("pengurus")) return;
   const sections = document.querySelectorAll("[data-collection]");
-
-  const defaultCategories = [
-    { id: "rapat", nama: "Rapat", ket: "Koordinasi, perencanaan, dan evaluasi pengurus." },
-    { id: "seminar", nama: "Seminar", ket: "Diskusi dan pemaparan materi bersama narasumber." },
-    { id: "pelatihan", nama: "Pelatihan", ket: "Pengembangan keterampilan anggota organisasi." },
-    { id: "pengabdian", nama: "Pengabdian", ket: "Kegiatan sosial dan pelayanan kepada masyarakat." },
-  ];
-
-  const categories = (data) => data.kategori ?? defaultCategories;
   const columns = {
     kategori: ["nama", "ket"],
     anggota: ["nim", "nama", "prodi", "telepon", "email"],
@@ -29,25 +17,19 @@
     const results = section.querySelector(".results");
     const feedback = section.querySelector(".feedback");
     const categorySelect = form.elements.namedItem("kategori");
-    const loadSeed = (row, index) => {
-      const [, nama, categoryName, lokasi, status] = [...row.cells].map((cell) => cell.textContent);
-      const kategori = defaultCategories.find((item) => item.nama === categoryName).id;
-      return { id: "contoh-" + index, ...row.dataset, nama, kategori, kategoriNama: categoryName, lokasi, status, pj: "", ket: "" };
-    };
-    const seed = categorySelect ? [...tableBody.rows].map(loadSeed) : [];
     let editingId;
     let query = "";
 
     function records(data) {
       if (collection === "kategori") return categories(data);
-      return data[collection] ?? seed;
+      if (collection === "agenda") return agendas(data);
+      return data[collection] ?? [];
     }
 
     function cellsFor(record, data) {
       if (!categorySelect) return columns[collection].map((key) => record[key]);
-      const category = categories(data).find((item) => item.id === record.kategori);
-      const schedule = dateFormat.format(new Date(record.tanggal)) + " / " + record.mulai + "–" + record.selesai;
-      return [schedule, record.nama, category?.nama ?? record.kategoriNama ?? "Kategori dihapus", record.lokasi, record.status];
+      const schedule = formatDate(record.tanggal) + " / " + record.mulai + "–" + record.selesai;
+      return [schedule, record.nama, categoryName(data, record), record.lokasi, record.status];
     }
 
     function render() {
@@ -105,7 +87,7 @@
 
     function save(data, message) {
       try {
-        localStorage.setItem(storageKey, JSON.stringify(data));
+        writeData(data);
       } catch {
         feedback.textContent = "Data gagal disimpan. Periksa izin penyimpanan browser.";
         return;
@@ -122,6 +104,9 @@
       if (collection === "kategori" && data.agenda) {
         data.agenda = data.agenda.map((record) => record.kategori === item.id
           ? { ...record, kategoriNama: item.nama } : record);
+      }
+      if (collection === "agenda" && data.peserta) {
+        data.peserta = data.peserta.filter((entry) => entry.agendaId !== item.id);
       }
       data[collection] = remaining;
       save(data, label + " dihapus.");
@@ -191,7 +176,7 @@
     }
 
     window.addEventListener("storage", (event) => {
-      if (event.key === storageKey || event.key === null) render();
+      if (event.key === key || event.key === null) render();
     });
     try {
       render();

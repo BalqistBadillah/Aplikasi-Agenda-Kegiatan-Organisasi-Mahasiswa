@@ -6,7 +6,7 @@
   <title>Dashboard • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-module="dashboard">
   <header class="topbar">
     <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
     <div class="user"><strong>Balqist Badillah</strong><span>Pengurus • BEM Fakultas Teknik</span></div>
@@ -15,42 +15,26 @@
   <nav class="tabs">
     <a class="tab active" href="dashboard.html">Dashboard</a>
     <a class="tab" href="kategori.html">Data Master</a>
-    <a class="tab" href="agenda.html">Agenda Kegiatan</a>
+    <a class="tab" href="agenda.html">Transaksi</a>
     <a class="tab" href="laporan.html">Laporan</a>
     <a class="tab" href="login.html">Keluar</a>
   </nav>
 
   <main class="page">
     <h2>Dashboard</h2>
-    <p class="sub">Selamat datang, Balqist Badillah. Berikut ringkasan agenda kegiatan organisasi Anda.</p>
+    <p class="sub">Ringkasan agenda kegiatan organisasi.</p>
 
     <div class="stats">
-      <div class="stat"><div class="label">Total Kegiatan</div><div class="num">6</div><div class="desc">Seluruh kegiatan pada periode aktif</div></div>
-      <div class="stat"><div class="label">Kegiatan Terjadwal</div><div class="num">3</div><div class="desc">Agenda yang belum dimulai</div></div>
-      <div class="stat"><div class="label">Kegiatan Selesai</div><div class="num">2</div><div class="desc">Agenda yang telah dilaksanakan</div></div>
-      <div class="stat"><div class="label">Kegiatan Berlangsung</div><div class="num">1</div><div class="desc">Sedang dilaksanakan saat ini</div></div>
+      <div class="stat"><div class="label">Total Kegiatan</div><div class="num">—</div><div class="desc">Seluruh kegiatan pada periode aktif</div></div>
+      <div class="stat"><div class="label">Kegiatan Terjadwal</div><div class="num">—</div><div class="desc">Agenda yang belum dimulai</div></div>
+      <div class="stat"><div class="label">Kegiatan Selesai</div><div class="num">—</div><div class="desc">Agenda yang telah dilaksanakan</div></div>
+      <div class="stat"><div class="label">Kegiatan Berlangsung</div><div class="num">—</div><div class="desc">Sedang dilaksanakan saat ini</div></div>
     </div>
 
     <section class="card">
       <h3>Agenda terdekat</h3>
       <p class="sub">Tiga kegiatan terjadwal berikutnya dalam periode aktif.</p>
-      <div class="nearest">
-        <div class="mini">
-          <div class="when">21 Okt 2026 • 15.00–16.30 WIB</div>
-          <div class="name">Rapat evaluasi program</div>
-          <div class="meta">Ruang BEM • Terjadwal</div>
-        </div>
-        <div class="mini">
-          <div class="when">24 Okt 2026 • 08.00–11.00 WIB</div>
-          <div class="name">Bakti sosial kampus</div>
-          <div class="meta">Belakang Padang • Terjadwal</div>
-        </div>
-        <div class="mini">
-          <div class="when">28 Okt 2026 • 09.00–12.00 WIB</div>
-          <div class="name">Seminar persiapan karier</div>
-          <div class="meta">Aula Fakultas • Terjadwal</div>
-        </div>
-      </div>
+      <div class="nearest"></div>
     </section>
 
     <section class="card">
@@ -61,14 +45,12 @@
           <thead>
             <tr><th>Tanggal / Waktu</th><th>Nama Kegiatan</th><th>Kategori</th><th>Lokasi</th><th>Status</th></tr>
           </thead>
-          <tbody>
-            <tr><td>28 Okt 2026<br>09.00–12.00</td><td>Seminar persiapan karier</td><td>Seminar</td><td>Aula Fakultas</td><td>Terjadwal</td></tr>
-            <tr><td>24 Okt 2026<br>08.00–11.00</td><td>Bakti sosial kampus</td><td>Pengabdian</td><td>Belakang Padang</td><td>Terjadwal</td></tr>
-            <tr><td>21 Okt 2026<br>15.00–16.30</td><td>Rapat evaluasi program</td><td>Rapat</td><td>Ruang BEM</td><td>Terjadwal</td></tr>
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
     </section>
   </main>
+  <script src="data.js" defer></script>
+  <script src="modul.js" defer></script>
 </body>
 </html>

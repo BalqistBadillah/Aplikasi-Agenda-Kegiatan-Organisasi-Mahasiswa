@@ -6,7 +6,7 @@
   <title>Laporan • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-module="laporan">
   <header class="topbar">
     <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
     <div class="user"><strong>Balqist Badillah</strong><span>Pengurus • BEM Fakultas Teknik</span></div>
@@ -15,7 +15,7 @@
   <nav class="tabs">
     <a class="tab" href="dashboard.html">Dashboard</a>
     <a class="tab" href="kategori.html">Data Master</a>
-    <a class="tab" href="agenda.html">Agenda Kegiatan</a>
+    <a class="tab" href="agenda.html">Transaksi</a>
     <a class="tab active" href="laporan.html">Laporan</a>
     <a class="tab" href="login.html">Keluar</a>
   </nav>
@@ -38,16 +38,12 @@
               <th class="c">Total Jumlah</th>
             </tr>
           </thead>
-          <tbody>
-            <tr><td>Rapat</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">2</td></tr>
-            <tr><td>Seminar</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">2</td></tr>
-            <tr><td>Pelatihan</td><td class="c">0</td><td class="c">1</td><td class="c">0</td><td class="c">1</td></tr>
-            <tr><td>Pengabdian</td><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c">1</td></tr>
-            <tr class="total"><td>Total</td><td class="c">3</td><td class="c">1</td><td class="c">2</td><td class="c">6</td></tr>
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
     </section>
   </main>
+  <script src="data.js" defer></script>
+  <script src="modul.js" defer></script>
 </body>
 </html>

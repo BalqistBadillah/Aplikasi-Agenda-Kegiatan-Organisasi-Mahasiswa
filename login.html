@@ -6,14 +6,14 @@
   <title>Login • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-module="login">
   <div class="auth-wrap">
     <div class="auth-card">
       <div class="brand">Aplikasi Agenda Kegiatan Organisasi Mahasiswa</div>
       <h2>Login</h2>
       <p class="sub">Masuk untuk melihat dan mengelola agenda kegiatan.</p>
 
-      <form id="form-login" action="jadwal.html" method="get">
+      <form id="form-akun">
         <div class="field">
           <label for="peran">Masuk sebagai</label>
           <select id="peran">
@@ -30,17 +30,14 @@
           <input type="password" id="password" autocomplete="current-password" required placeholder="Masukkan password">
         </div>
         <button class="btn primary" type="submit">Masuk</button>
+        <p class="count" role="status" id="pesan-akun"></p>
       </form>
 
+      <p class="switch">Akun demo pengurus: <strong>pengurus</strong> / <strong>pengurus1508</strong></p>
       <p class="switch">Belum punya akun? <a href="register.html">Registrasi</a></p>
     </div>
   </div>
-  <script>
-    document.getElementById("form-login").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const peran = document.getElementById("peran").value;
-      window.location.assign(peran === "pengurus" ? "dashboard.html" : "jadwal.html");
-    });
-  </script>
+  <script src="data.js" defer></script>
+  <script src="akun.js" defer></script>
 </body>
 </html>
