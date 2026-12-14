@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tambah Kategori • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
+  <title>Data Master • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,68 +15,93 @@
   <nav class="tabs">
     <a class="tab" href="dashboard.html">Dashboard</a>
     <a class="tab active" href="kategori.html">Data Master</a>
-    <a class="tab" href="agenda.html">Agenda Kegiatan</a>
+    <a class="tab" href="agenda.html">Transaksi</a>
     <a class="tab" href="laporan.html">Laporan</a>
     <a class="tab" href="login.html">Keluar</a>
   </nav>
 
-  <main class="page">
-    <h2>Tambah Kategori </h2>
-    <p class="sub">Kelola kategori untuk mengelompokkan agenda organisasi mahasiswa.</p>
-
-    <section class="card">
-      <h3>Daftar kategori</h3>
-      <p class="sub">Empat kategori digunakan pada agenda kegiatan Oktober 2026.</p>
-
-      <form action="kategori.html" method="get">
+  <main class="page" data-page="master">
+    <h2>Data Master</h2>
+    <p class="sub">Kelola kategori kegiatan dan data anggota.</p>
+    <section class="card" data-collection="kategori">
+      <h3>Kategori Kegiatan</h3>
+      <form class="search" role="search">
         <div class="field">
           <label for="cari">Cari Kategori</label>
           <div class="row">
-            <input class="grow" type="text" id="cari" name="cari" placeholder="Masukkan nama atau keterangan kategori">
+            <input class="grow" type="text" id="cari" placeholder="Nama atau keterangan kategori">
             <button class="btn" type="submit">Cari</button>
-            <a class="btn" href="kategori.html">Reset</a>
-            <a class="btn primary" href="#form-kategori">Tambah Kategori</a>
+            <button class="btn" type="reset">Reset</button>
           </div>
         </div>
       </form>
-
-      <p class="count">Menampilkan 4 dari 4 kategori.</p>
+      <p class="count results" aria-live="polite"></p>
       <div class="table-wrap">
         <table class="data">
-          <thead>
-            <tr><th style="width:30%">Nama Kategori</th><th>Keterangan</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Rapat</td><td>Koordinasi, perencanaan, dan evaluasi pengurus.</td></tr>
-            <tr><td>Seminar</td><td>Diskusi dan pemaparan materi bersama narasumber.</td></tr>
-            <tr><td>Pelatihan</td><td>Pengembangan keterampilan anggota organisasi.</td></tr>
-            <tr><td>Pengabdian</td><td>Kegiatan sosial dan pelayanan kepada masyarakat.</td></tr>
-          </tbody>
+          <thead><tr><th scope="col">Nama Kategori</th><th scope="col">Keterangan</th><th scope="col">Aksi</th></tr></thead>
+          <tbody></tbody>
         </table>
       </div>
-    </section>
-
-    <section class="card" id="form-kategori">
-      <h3>Tambah Kategori Kegiatan</h3>
-      <p class="sub">Mode Edit • Kategori terpilih: Seminar. Formulir dipisahkan dari daftar kategori.</p>
-
-      <form action="kategori.html" method="get">
+      <h4>Tambah Kategori</h4>
+      <form class="editor" id="form-kategori" data-label="Kategori">
         <div class="grid-2 wide-right">
           <div class="field">
             <label for="nama">Nama Kategori</label>
-            <input type="text" id="nama" name="nama" value="Seminar">
+            <input type="text" id="nama" name="nama" required>
           </div>
           <div class="field">
             <label for="ket">Keterangan</label>
-            <textarea id="ket" name="ket">Diskusi dan pemaparan materi bersama narasumber.</textarea>
+            <textarea id="ket" name="ket"></textarea>
           </div>
         </div>
         <div class="actions">
           <button class="btn primary" type="submit">Simpan</button>
-          <a class="btn" href="kategori.html">Batal</a>
+          <button class="btn" type="reset">Batal</button>
         </div>
       </form>
+      <p class="count feedback" role="status"></p>
+    </section>
+
+    <section class="card" data-collection="anggota">
+      <h3>Data Anggota</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">NIM</th><th scope="col">Nama</th><th scope="col">Prodi</th><th scope="col">Nomor Telepon</th><th scope="col">Email</th><th scope="col">Aksi</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h4>Tambah Anggota</h4>
+      <form class="editor" id="form-anggota" data-label="Anggota">
+        <div class="grid-3">
+          <div class="field">
+            <label for="nim">NIM</label>
+            <input type="text" id="nim" name="nim" required>
+          </div>
+          <div class="field">
+            <label for="nama-anggota">Nama</label>
+            <input type="text" id="nama-anggota" name="nama" required>
+          </div>
+          <div class="field">
+            <label for="prodi">Prodi</label>
+            <input type="text" id="prodi" name="prodi" required>
+          </div>
+          <div class="field">
+            <label for="telepon">Nomor Telepon</label>
+            <input type="tel" id="telepon" name="telepon" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Simpan</button>
+          <button class="btn" type="reset">Batal</button>
+        </div>
+      </form>
+      <p class="count feedback" role="status"></p>
     </section>
   </main>
+  <script src="pengurus.js" defer></script>
 </body>
 </html>

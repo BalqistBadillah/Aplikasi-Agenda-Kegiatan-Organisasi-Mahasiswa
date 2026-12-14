@@ -78,7 +78,7 @@ h1, h2, h3, p { margin: 0; }
 .hint { color: var(--muted); font-size: 11.5px; font-weight: 400; }
 
 input[type="text"], input[type="password"], input[type="date"],
-input[type="time"], select, textarea {
+input[type="time"], input[type="email"], input[type="tel"], select, textarea {
   font: inherit;
   font-size: 13px;
   color: var(--ink);
@@ -180,3 +180,9 @@ table.data tbody tr:hover { background: #fafafa; }
   .stats, .grid-2, .grid-2.wide-right, .grid-3, .kv-grid { grid-template-columns: 1fr; }
   .card { padding: 16px; }
 }
+
+[data-collection] h4 { margin: 20px 0 10px; }
+[data-collection] .search { margin-top: 14px; }
+[data-collection] .aksi button { padding: 4px 8px; margin: 0 4px 4px 0; }
+[data-collection] .feedback:empty { display: none; }
+[data-collection="agenda"] .editor { margin-bottom: 20px; }
