@@ -13,21 +13,34 @@
       <h2>Login</h2>
       <p class="sub">Masuk untuk melihat dan mengelola agenda kegiatan.</p>
 
-      <form action="dashboard.html" method="get">
+      <form id="form-login" action="jadwal.html" method="get">
+        <div class="field">
+          <label for="peran">Masuk sebagai</label>
+          <select id="peran">
+            <option value="anggota" selected>Anggota</option>
+            <option value="pengurus">Pengurus</option>
+          </select>
+        </div>
         <div class="field">
           <label for="username">Username</label>
-          <input type="text" id="username" name="username" placeholder="Masukkan username">
+          <input type="text" id="username" autocomplete="username" required placeholder="Masukkan username">
         </div>
         <div class="field">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password" placeholder="Masukkan password">
+          <input type="password" id="password" autocomplete="current-password" required placeholder="Masukkan password">
         </div>
         <button class="btn primary" type="submit">Masuk</button>
       </form>
 
       <p class="switch">Belum punya akun? <a href="register.html">Registrasi</a></p>
-      <p class="switch"><a href="jadwal.html">Lihat tampilan Anggota</a></p>
     </div>
   </div>
+  <script>
+    document.getElementById("form-login").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const peran = document.getElementById("peran").value;
+      window.location.assign(peran === "pengurus" ? "dashboard.html" : "jadwal.html");
+    });
+  </script>
 </body>
 </html>
