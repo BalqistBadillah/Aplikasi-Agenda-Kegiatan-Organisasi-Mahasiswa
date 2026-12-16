@@ -27,6 +27,16 @@
     <section class="card">
       <h3>Rekap kategori dan status</h3>
       <p class="sub">Jumlah kegiatan tersimpan pada periode aktif. Satu kegiatan dihitung dalam satu kategori dan satu status.</p>
+      <form class="grid-2" id="report-filter">
+        <div class="field">
+          <label for="kategori">Kategori Kegiatan</label>
+          <select id="kategori" name="kategori"><option value="">Semua kategori</option></select>
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" name="status"><option value="">Semua status</option></select>
+        </div>
+      </form>
       <div class="table-wrap">
         <table class="data">
           <thead>

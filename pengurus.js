@@ -29,7 +29,7 @@
     function cellsFor(record, data) {
       if (!categorySelect) return columns[collection].map((key) => record[key]);
       const schedule = formatDate(record.tanggal) + " / " + record.mulai + "–" + record.selesai;
-      return [schedule, record.nama, categoryName(data, record), record.lokasi, record.status];
+      return [schedule, record.nama, categoryName(data, record), record.lokasi, record.peserta ?? "", record.status];
     }
 
     function render() {
@@ -66,7 +66,7 @@
       }
       if (!visible.length) {
         const cell = tableBody.insertRow().insertCell();
-        cell.colSpan = (columns[collection]?.length ?? 5) + 1;
+        cell.colSpan = (columns[collection]?.length ?? 6) + 1;
         cell.textContent = query ? "Kategori tidak ditemukan." : "Belum ada data " + label.toLowerCase() + ".";
       }
     }

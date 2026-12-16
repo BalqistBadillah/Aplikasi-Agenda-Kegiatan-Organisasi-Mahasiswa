@@ -1,5 +1,5 @@
 (() => {
-  const { key, readData, writeData, categories, agendas, categoryName, formatDate, normalize, statuses, session } = AgendaApp;
+  const { key, readData, categories, agendas, categoryName, formatDate, normalize, statuses, session } = AgendaApp;
   const page = document.body.dataset.module;
   const user = session(["jadwal", "detail"].includes(page) ? "anggota" : "pengurus");
   if (!user) return;
@@ -50,10 +50,27 @@
     if (!body.rows.length) empty(body, 5, "Belum ada agenda.");
   }
 
+  if (page === "laporan") {
+    const form = document.getElementById("report-filter");
+    for (const status of statuses) form.elements.status.add(new Option(status, status));
+    form.addEventListener("change", refresh);
+  }
+
   function report(data) {
-    const items = agendas(data);
+    const form = document.getElementById("report-filter");
+    const { kategori, status } = form.elements;
+    const all = agendas(data);
     const groups = new Map(categories(data).map((item) => [item.id, item.nama]));
-    for (const item of items) groups.set(item.kategori, categoryName(data, item));
+    for (const item of all) groups.set(item.kategori, categoryName(data, item));
+    const selected = kategori.value;
+    kategori.replaceChildren(new Option("Semua kategori", ""));
+    for (const [id, name] of groups) kategori.add(new Option(name, id));
+    if (groups.has(selected)) kategori.value = selected;
+
+    const items = all.filter((item) =>
+      (!kategori.value || item.kategori === kategori.value) &&
+      (!status.value || item.status === status.value)
+    );
     const body = document.querySelector("tbody");
     body.replaceChildren();
     function countRow(name, entries) {
@@ -62,7 +79,10 @@
       for (const cell of [...row.cells].slice(1)) cell.className = "c";
       return row;
     }
-    for (const [id, name] of groups) countRow(name, items.filter((item) => item.kategori === id));
+    for (const [id, name] of groups) {
+      const entries = items.filter((item) => item.kategori === id);
+      if (!kategori.value || kategori.value === id) countRow(name, entries);
+    }
     countRow("Total", items).className = "total";
   }
 
@@ -101,24 +121,13 @@
   }
 
   const agendaId = new URLSearchParams(location.search).get("id");
-  const userRegistration = (data) => (data.peserta ?? []).find(
-    (entry) => entry.agendaId === agendaId && entry.username === user.username
-  );
-
   function detail(data) {
     const item = agendas(data).find((entry) => entry.id === agendaId);
     const heading = document.getElementById("nama-kegiatan");
-    const form = document.getElementById("form-peserta");
-    const info = document.querySelector(".info");
-    const saved = userRegistration(data);
     const details = document.querySelector(".kv-grid");
     heading.textContent = item?.nama ?? "Kegiatan tidak ditemukan";
     details.hidden = !item;
     details.style.display = item ? "" : "none";
-    form.hidden = !item || item.status !== "Terjadwal" || Boolean(saved);
-    info.textContent = !item ? "Kembali ke Jadwal untuk memilih kegiatan."
-      : saved ? "Pendaftaran tersimpan untuk " + saved.nama + " (NIM " + saved.nim + ")."
-        : item.status === "Terjadwal" ? "Pendaftaran dibuka." : "Pendaftaran ditutup.";
     if (!item) return;
     const values = [formatDate(item.tanggal), time(item.mulai) + " WIB", time(item.selesai) + " WIB",
       categoryName(data, item), item.lokasi, item.status, item.pj || "Belum tersedia", item.ket || "Belum tersedia"];
@@ -141,39 +150,6 @@
       render();
     });
     form.addEventListener("input", () => form.elements.sampai.setCustomValidity(""));
-  }
-
-  if (page === "detail") {
-    const form = document.getElementById("form-peserta");
-    const info = document.querySelector(".info");
-    form.elements.nama.value = user.nama;
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      try {
-        const data = readData();
-        const item = agendas(data).find((entry) => entry.id === agendaId);
-        if (!item || item.status !== "Terjadwal" || userRegistration(data)) {
-          detail(data);
-          return;
-        }
-        const nama = form.elements.nama.value.trim();
-        const nim = form.elements.nim.value.trim();
-        if (!nama || !nim) {
-          info.textContent = "Isi nama dan NIM.";
-          return;
-        }
-        const participants = data.peserta ?? [];
-        if (participants.some((entry) => entry.agendaId === agendaId && normalize(entry.nim) === normalize(nim))) {
-          info.textContent = "NIM ini sudah terdaftar pada kegiatan tersebut.";
-          return;
-        }
-        data.peserta = [...participants, { agendaId, username: user.username, nama, nim }];
-        writeData(data);
-        detail(data);
-      } catch {
-        info.textContent = "Pendaftaran gagal disimpan. Periksa penyimpanan browser.";
-      }
-    });
   }
 
   function refresh() {
