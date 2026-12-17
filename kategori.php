@@ -5,7 +5,6 @@ $pesan = '';
 $id = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
 $jenis = $_POST['jenis'] ?? $_GET['jenis'] ?? '';
 
-// Simpan perubahan data kategori.
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && $jenis == 'kategori') {
     try {
         if (isset($_POST['hapus'])) {

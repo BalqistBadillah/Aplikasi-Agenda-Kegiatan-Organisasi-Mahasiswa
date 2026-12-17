@@ -1,11 +1,9 @@
 <?php
 session_start();
 
-// Pengaturan MySQL lokal di Laragon
 $db = mysqli_connect('127.0.0.1', 'root', '', 'PBLIF1-MA08.2');
 mysqli_set_charset($db, 'utf8mb4');
 
-// Tanda ? pada SQL diganti dengan nilai yang dikirim secara terpisah.
 function query($sql, $nilai = []) {
     global $db;
     $perintah = mysqli_prepare($db, $sql);
@@ -13,7 +11,6 @@ function query($sql, $nilai = []) {
     return mysqli_stmt_get_result($perintah);
 }
 
-// Amankan teks sebelum ditampilkan di halaman.
 function teks($isi) {
     return htmlspecialchars($isi ?? '', ENT_QUOTES, 'UTF-8');
 }
@@ -29,14 +26,12 @@ function cekPeran($peran) {
     }
 }
 
-// Token memastikan formulir berasal dari sesi yang sama.
 $_SESSION['token'] ??= bin2hex(random_bytes(24));
 $token = $_SESSION['token'];
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && ($_POST['token'] ?? '') !== $token) {
     exit('Formulir kedaluwarsa. Muat ulang halaman.');
 }
 
-// Contoh tampilan tanggal: 3 Okt 2026
 function tanggalIndo($tanggal) {
     $bulan = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
               'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -44,7 +39,6 @@ function tanggalIndo($tanggal) {
     return date('j', $waktu) . ' ' . $bulan[date('n', $waktu)] . ' ' . date('Y', $waktu);
 }
 
-// Jam pada dashboard dan jadwal ditulis seperti 09.30.
 function jam($waktu) {
     return date('H.i', strtotime($waktu));
 }
