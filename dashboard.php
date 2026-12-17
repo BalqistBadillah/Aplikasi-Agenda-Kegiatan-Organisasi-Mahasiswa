@@ -46,11 +46,13 @@ $baru = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori k ON a
       <p class="sub">Tiga kegiatan terjadwal berikutnya dalam periode aktif.</p>
       <div class="nearest">
         <?php foreach ($dekat as $a) { ?>
-          <div><strong><?= teks($a['nama']) ?></strong><br>
-            <?= teks($a['tanggal']) ?> · <?= teks($a['mulai']) ?><br><?= teks($a['lokasi']) ?>
+          <div class="mini">
+            <div class="when"><?= tanggalIndo($a['tanggal']) ?> / <?= jam($a['mulai']) ?>–<?= jam($a['selesai']) ?> WIB</div>
+            <div class="name"><?= teks($a['nama']) ?></div>
+            <div class="meta"><?= teks($a['lokasi']) ?> • <?= teks($a['status']) ?></div>
           </div>
         <?php } ?>
-        <?php if (!mysqli_num_rows($dekat)) echo 'Belum ada agenda terjadwal.'; ?>
+        <?php if (!mysqli_num_rows($dekat)) echo 'Belum ada kegiatan terjadwal.'; ?>
       </div>
     </section>
 
@@ -60,14 +62,12 @@ $baru = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori k ON a
       <div class="table-wrap">
         <table class="data">
           <thead>
-            <tr><th>Tanggal</th><th>Mulai</th><th>Selesai</th><th>Nama Kegiatan</th><th>Kategori</th><th>Lokasi</th><th>Status</th></tr>
+            <tr><th>Tanggal / Waktu</th><th>Nama Kegiatan</th><th>Kategori</th><th>Lokasi</th><th>Status</th></tr>
           </thead>
           <tbody>
           <?php foreach ($baru as $baris) { ?>
             <tr>
-              <td><?= teks($baris['tanggal']) ?></td>
-              <td><?= teks($baris['mulai']) ?></td>
-              <td><?= teks($baris['selesai']) ?></td>
+              <td><?= tanggalIndo($baris['tanggal']) ?> / <?= jam($baris['mulai']) ?>–<?= jam($baris['selesai']) ?></td>
               <td><?= teks($baris['nama']) ?></td>
               <td><?= teks($baris['kategori']) ?></td>
               <td><?= teks($baris['lokasi']) ?></td>
@@ -76,7 +76,7 @@ $baru = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori k ON a
             </tr>
           <?php } ?>
           <?php if (mysqli_num_rows($baru) == 0) { ?>
-            <tr><td colspan="7">Tidak ada data.</td></tr>
+            <tr><td colspan="5">Belum ada agenda.</td></tr>
           <?php } ?>
           </tbody>
         </table>

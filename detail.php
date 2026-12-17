@@ -35,15 +35,14 @@ if (!$a) {
     <section class="card">
       <h3 id="nama-kegiatan"><?= teks($a['nama']) ?></h3>
       <div class="kv-grid">
-        <div class="kv"><div class="k">Tanggal</div><div class="v"><?= teks($a['tanggal']) ?></div></div>
-        <div class="kv"><div class="k">Jam Mulai</div><div class="v"><?= teks($a['mulai']) ?></div></div>
-        <div class="kv"><div class="k">Jam Selesai</div><div class="v"><?= teks($a['selesai']) ?></div></div>
+        <div class="kv"><div class="k">Tanggal</div><div class="v"><?= tanggalIndo($a['tanggal']) ?></div></div>
+        <div class="kv"><div class="k">Jam Mulai</div><div class="v"><?= jam($a['mulai']) ?> WIB</div></div>
+        <div class="kv"><div class="k">Jam Selesai</div><div class="v"><?= jam($a['selesai']) ?> WIB</div></div>
         <div class="kv"><div class="k">Kategori</div><div class="v"><?= teks($a['kategori']) ?></div></div>
         <div class="kv"><div class="k">Lokasi</div><div class="v"><?= teks($a['lokasi']) ?></div></div>
         <div class="kv"><div class="k">Status Kegiatan</div><div class="v"><?= teks($a['status']) ?></div></div>
-        <div class="kv wide"><div class="k">Penanggung Jawab</div><div class="v"><?= teks($a['pj']) ?></div></div>
-        <div class="kv wide"><div class="k">Peserta</div><div class="v"><?= teks($a['peserta']) ?></div></div>
-        <div class="kv wide"><div class="k">Keterangan</div><div class="v"><?= teks($a['ket']) ?></div></div>
+        <div class="kv wide"><div class="k">Penanggung Jawab</div><div class="v"><?= teks($a['pj'] ?: 'Belum tersedia') ?></div></div>
+        <div class="kv wide"><div class="k">Keterangan</div><div class="v"><?= teks($a['ket'] ?: 'Belum tersedia') ?></div></div>
       </div>
     </section>
   </main>

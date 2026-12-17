@@ -35,3 +35,16 @@ $token = $_SESSION['token'];
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && ($_POST['token'] ?? '') !== $token) {
     exit('Formulir kedaluwarsa. Muat ulang halaman.');
 }
+
+// Contoh tampilan tanggal: 3 Okt 2026
+function tanggalIndo($tanggal) {
+    $bulan = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+              'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $waktu = strtotime($tanggal);
+    return date('j', $waktu) . ' ' . $bulan[date('n', $waktu)] . ' ' . date('Y', $waktu);
+}
+
+// Jam pada dashboard dan jadwal ditulis seperti 09.30.
+function jam($waktu) {
+    return date('H.i', strtotime($waktu));
+}

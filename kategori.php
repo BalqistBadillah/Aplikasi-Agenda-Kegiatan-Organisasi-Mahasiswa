@@ -39,6 +39,7 @@ if ($jenis == 'kategori' && $id > 0) {
 }
 $cari = trim($_GET['cari'] ?? '');
 $pola = "%$cari%";
+$jumlahKategori = mysqli_fetch_row(query("SELECT COUNT(*) FROM kategori"))[0];
 $kategoriList = query("SELECT * FROM kategori WHERE nama LIKE ? OR ket LIKE ?", [$pola, $pola]);
 
 // Simpan perubahan data anggota.
@@ -78,7 +79,7 @@ $editanggota = [];
 if ($jenis == 'anggota' && $id > 0) {
     $editanggota = mysqli_fetch_assoc(query("SELECT * FROM anggota WHERE id = ?", [$id]));
 }
-$anggotaList = query("SELECT * FROM anggota ORDER BY nama");
+$anggotaList = query("SELECT * FROM anggota ORDER BY id");
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -104,7 +105,6 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY nama");
 
   <main class="page" data-page="master">
     <h2>Data Master</h2>
-    <p role="alert"><?= teks($pesan) ?></p>
     <p class="sub">Kelola kategori kegiatan dan data anggota.</p>
     <section class="card" data-collection="kategori">
       <h3>Kategori Kegiatan</h3>
@@ -118,7 +118,7 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY nama");
           </div>
         </div>
       </form>
-      <p class="count results" aria-live="polite"></p>
+      <p class="count results" aria-live="polite">Menampilkan <?= mysqli_num_rows($kategoriList) ?> dari <?= $jumlahKategori ?> kategori.</p>
       <div class="table-wrap">
         <table class="data">
           <thead><tr><th scope="col">Nama Kategori</th><th scope="col">Keterangan</th><th scope="col">Aksi</th></tr></thead>
@@ -126,20 +126,23 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY nama");
           <?php foreach ($kategoriList as $baris) { ?>
             <tr>
               <td><?= teks($baris['nama']) ?></td>
-              <td><?= teks($baris['ket']) ?></td>
-              <td>
-                <a class="btn" href="?jenis=kategori&id=<?= $baris['id'] ?>#form-kategori">Edit</a>
-                <form method="post" onsubmit="return confirm('Hapus data ini?')">
+              <td><?= teks($baris['ket'] ?: '—') ?></td>
+              <td class="aksi">
+                <form method="get" action="#form-kategori" style="display:inline">
+                  <input type="hidden" name="jenis" value="kategori">
+                  <input type="hidden" name="id" value="<?= $baris['id'] ?>">
+                  <button class="btn" aria-label="Edit <?= teks($baris['nama']) ?>">Edit</button>
+                </form><form method="post" style="display:inline" onsubmit="return confirm('Hapus data ini?')">
                   <input type="hidden" name="token" value="<?= $token ?>">
                   <input type="hidden" name="jenis" value="kategori">
                   <input type="hidden" name="id" value="<?= $baris['id'] ?>">
-                  <button class="btn" name="hapus">Hapus</button>
+                  <button class="btn del" name="hapus" aria-label="Hapus <?= teks($baris['nama']) ?>">Hapus</button>
                 </form>
               </td>
             </tr>
           <?php } ?>
           <?php if (mysqli_num_rows($kategoriList) == 0) { ?>
-            <tr><td colspan="3">Tidak ada data.</td></tr>
+            <tr><td colspan="3"><?= $cari ? 'Kategori tidak ditemukan.' : 'Belum ada data kategori.' ?></td></tr>
           <?php } ?>
           </tbody>
         </table>
@@ -164,7 +167,7 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY nama");
           <a class="btn" href="kategori.php">Batal</a>
         </div>
       </form>
-      <p class="count feedback" role="status"></p>
+      <p class="count feedback" role="status"><?= $jenis == 'kategori' ? teks($pesan) : '' ?></p>
     </section>
 
     <section class="card" data-collection="anggota">
@@ -180,19 +183,22 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY nama");
               <td><?= teks($baris['prodi']) ?></td>
               <td><?= teks($baris['telepon']) ?></td>
               <td><?= teks($baris['email']) ?></td>
-              <td>
-                <a class="btn" href="?jenis=anggota&id=<?= $baris['id'] ?>#form-anggota">Edit</a>
-                <form method="post" onsubmit="return confirm('Hapus data ini?')">
+              <td class="aksi">
+                <form method="get" action="#form-anggota" style="display:inline">
+                  <input type="hidden" name="jenis" value="anggota">
+                  <input type="hidden" name="id" value="<?= $baris['id'] ?>">
+                  <button class="btn" aria-label="Edit <?= teks($baris['nama']) ?>">Edit</button>
+                </form><form method="post" style="display:inline" onsubmit="return confirm('Hapus data ini?')">
                   <input type="hidden" name="token" value="<?= $token ?>">
                   <input type="hidden" name="jenis" value="anggota">
                   <input type="hidden" name="id" value="<?= $baris['id'] ?>">
-                  <button class="btn" name="hapus">Hapus</button>
+                  <button class="btn del" name="hapus" aria-label="Hapus <?= teks($baris['nama']) ?>">Hapus</button>
                 </form>
               </td>
             </tr>
           <?php } ?>
           <?php if (mysqli_num_rows($anggotaList) == 0) { ?>
-            <tr><td colspan="6">Tidak ada data.</td></tr>
+            <tr><td colspan="6">Belum ada data anggota.</td></tr>
           <?php } ?>
           </tbody>
         </table>
@@ -229,7 +235,7 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY nama");
           <a class="btn" href="kategori.php">Batal</a>
         </div>
       </form>
-      <p class="count feedback" role="status"></p>
+      <p class="count feedback" role="status"><?= $jenis == 'anggota' ? teks($pesan) : '' ?></p>
     </section>
   </main>
 </body>
