@@ -201,7 +201,7 @@ body { background: #f2f7fb; }
 .tab:hover, .btn:hover { background: #e5f5f3; color: #075955; }
 .tab.active, .btn.primary { background: var(--teal); border-color: var(--teal); color: white; }
 .btn.primary:hover { background: #005752; border-color: #005752; }
-.tab[href="login.html"]:hover, .aksi .del:hover { background: #ffe9ec; color: #8d1c33; }
+.tab[href="keluar.php"]:hover, .aksi .del:hover { background: #ffe9ec; color: #8d1c33; }
 h2, h3, .auth-card .brand, table.data th { color: var(--navy); }
 h4, .mini .when, .kv .k, table.data tr.total td { color: #075e59; }
 .card, .auth-card, .stat { box-shadow: 0 5px 16px #13395a0a; }
