@@ -75,7 +75,6 @@ $agendaList = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori 
 
   <main class="page" data-page="transaksi">
     <h2>Transaksi</h2>
-    <p role="alert"><?= teks($pesan) ?></p>
     <p class="sub">Masukkan jadwal kegiatan dan kelola agenda yang sudah tersimpan.</p>
     <section class="card" data-collection="agenda">
       <h3>Input Agenda Kegiatan</h3>
@@ -93,7 +92,7 @@ $agendaList = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori 
             <label for="kategori">Kategori</label>
             <select id="kategori" name="kategori" required>
               <option value="">Pilih kategori</option>
-              <?php foreach (query("SELECT * FROM kategori ORDER BY nama") as $k) { ?>
+              <?php foreach (query("SELECT * FROM kategori ORDER BY id") as $k) { ?>
                 <option value="<?= $k['id'] ?>" <?= ($editagenda['kategori_id'] ?? '') == $k['id'] ? 'selected' : '' ?>>
                   <?= teks($k['nama']) ?>
                 </option>
@@ -109,11 +108,11 @@ $agendaList = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori 
           </div>
           <div class="field">
             <label for="mulai">Waktu Mulai <span class="hint">(WIB)</span></label>
-            <input type="time" id="mulai" name="mulai" required value="<?= teks($editagenda['mulai'] ?? '') ?>">
+            <input type="time" id="mulai" name="mulai" required value="<?= teks(substr($editagenda['mulai'] ?? '', 0, 5)) ?>">
           </div>
           <div class="field">
             <label for="selesai">Waktu Selesai <span class="hint">(WIB)</span></label>
-            <input type="time" id="selesai" name="selesai" required value="<?= teks($editagenda['selesai'] ?? '') ?>">
+            <input type="time" id="selesai" name="selesai" required value="<?= teks(substr($editagenda['selesai'] ?? '', 0, 5)) ?>">
           </div>
         </div>
 
@@ -149,35 +148,36 @@ $agendaList = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori 
           <a class="btn" href="agenda.php">Batal</a>
         </div>
       </form>
-      <p class="count feedback" role="status"></p>
+      <p class="count feedback" role="status"><?= $jenis == 'agenda' ? teks($pesan) : '' ?></p>
       <h3>Daftar Kegiatan</h3>
       <div class="table-wrap">
         <table class="data">
-          <thead><tr><th scope="col">Tanggal</th><th>Mulai</th><th>Selesai</th><th scope="col">Nama Kegiatan</th><th scope="col">Kategori</th><th scope="col">Lokasi</th><th scope="col">Peserta</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
+          <thead><tr><th scope="col">Tanggal / Waktu</th><th scope="col">Nama Kegiatan</th><th scope="col">Kategori</th><th scope="col">Lokasi</th><th scope="col">Peserta</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
           <tbody>
           <?php foreach ($agendaList as $baris) { ?>
             <tr>
-              <td><?= teks($baris['tanggal']) ?></td>
-              <td><?= teks($baris['mulai']) ?></td>
-              <td><?= teks($baris['selesai']) ?></td>
+              <td><?= tanggalIndo($baris['tanggal']) ?> / <?= date('H:i', strtotime($baris['mulai'])) ?>–<?= date('H:i', strtotime($baris['selesai'])) ?></td>
               <td><?= teks($baris['nama']) ?></td>
               <td><?= teks($baris['kategori']) ?></td>
               <td><?= teks($baris['lokasi']) ?></td>
-              <td><?= teks($baris['peserta']) ?></td>
+              <td><?= teks($baris['peserta'] ?: '—') ?></td>
               <td><?= teks($baris['status']) ?></td>
-              <td>
-                <a class="btn" href="?jenis=agenda&id=<?= $baris['id'] ?>#form-agenda">Edit</a>
-                <form method="post" onsubmit="return confirm('Hapus data ini?')">
+              <td class="aksi">
+                <form method="get" action="#form-agenda" style="display:inline">
+                  <input type="hidden" name="jenis" value="agenda">
+                  <input type="hidden" name="id" value="<?= $baris['id'] ?>">
+                  <button class="btn" aria-label="Edit <?= teks($baris['nama']) ?>">Edit</button>
+                </form><form method="post" style="display:inline" onsubmit="return confirm('Hapus data ini?')">
                   <input type="hidden" name="token" value="<?= $token ?>">
                   <input type="hidden" name="jenis" value="agenda">
                   <input type="hidden" name="id" value="<?= $baris['id'] ?>">
-                  <button class="btn" name="hapus">Hapus</button>
+                  <button class="btn del" name="hapus" aria-label="Hapus <?= teks($baris['nama']) ?>">Hapus</button>
                 </form>
               </td>
             </tr>
           <?php } ?>
           <?php if (mysqli_num_rows($agendaList) == 0) { ?>
-            <tr><td colspan="9">Tidak ada data.</td></tr>
+            <tr><td colspan="7">Belum ada data agenda.</td></tr>
           <?php } ?>
           </tbody>
         </table>

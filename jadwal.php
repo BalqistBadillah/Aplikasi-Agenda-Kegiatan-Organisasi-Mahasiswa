@@ -50,7 +50,7 @@ $jadwal = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori k ON
             <label for="kategori">Kategori</label>
             <select id="kategori" name="kategori">
               <option value="">Semua kategori</option>
-              <?php foreach (query("SELECT * FROM kategori ORDER BY nama") as $k) { ?>
+              <?php foreach (query("SELECT * FROM kategori ORDER BY id") as $k) { ?>
                 <option value="<?= $k['id'] ?>" <?= ($_GET['kategori'] ?? '') == $k['id'] ? 'selected' : '' ?>>
                   <?= teks($k['nama']) ?>
                 </option>
@@ -95,17 +95,17 @@ $jadwal = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori k ON
           <?php foreach ($jadwal as $baris) { ?>
             <tr>
               <td><?= teks($baris['nama']) ?></td>
-              <td><?= teks($baris['tanggal']) ?></td>
-              <td><?= teks($baris['mulai']) ?></td>
-              <td><?= teks($baris['selesai']) ?></td>
+              <td><?= tanggalIndo($baris['tanggal']) ?></td>
+              <td><?= jam($baris['mulai']) ?></td>
+              <td><?= jam($baris['selesai']) ?></td>
               <td><?= teks($baris['kategori']) ?></td>
               <td><?= teks($baris['lokasi']) ?></td>
               <td><?= teks($baris['status']) ?></td>
-              <td><a class="btn" href="detail.php?id=<?= $baris['id'] ?>">Lihat Detail</a></td>
+              <td class="aksi"><a aria-label="Lihat Detail <?= teks($baris['nama']) ?>" href="detail.php?id=<?= $baris['id'] ?>">Lihat Detail</a></td>
             </tr>
           <?php } ?>
           <?php if (mysqli_num_rows($jadwal) == 0) { ?>
-            <tr><td colspan="8">Tidak ada data.</td></tr>
+            <tr><td colspan="8">Tidak ada kegiatan yang sesuai.</td></tr>
           <?php } ?>
           </tbody>
         </table>
