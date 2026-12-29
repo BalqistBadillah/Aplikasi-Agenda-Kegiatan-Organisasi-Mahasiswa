@@ -1,11 +1,11 @@
 <?php
 require 'koneksi.php';
 cekPeran('pengurus');
-$jumlah = ['Terjadwal'=>0, 'Selesai'=>0, 'Berlangsung'=>0];
+$jumlah = ['Direncanakan'=>0, 'Selesai'=>0, 'Berlangsung'=>0];
 foreach (query("SELECT status, COUNT(*) AS total FROM agenda GROUP BY status") as $data) {
     $jumlah[$data['status']] = $data['total'];
 }
-$dekat = query("SELECT * FROM agenda WHERE status = 'Terjadwal' ORDER BY tanggal, mulai LIMIT 3");
+$dekat = query("SELECT * FROM agenda WHERE status = 'Direncanakan' AND TIMESTAMP(tanggal,mulai) >= NOW() ORDER BY tanggal, mulai LIMIT 3");
 $baru = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori k ON a.kategori_id = k.id ORDER BY tanggal DESC, mulai DESC LIMIT 3");
 ?>
 <!DOCTYPE html>
@@ -14,35 +14,33 @@ $baru = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori k ON a
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=ma08-rail1">
 </head>
-<body data-module="dashboard">
-  <header class="topbar">
-    <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
+<body class="workspace" data-module="dashboard">
+  <nav class="rail" aria-label="Menu utama">
+    <h1><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><span>Agenda<small>Organisasi Mahasiswa</small></span></h1>
+    <a href="dashboard.php" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Dashboard</span></a>
+    <a href="kategori.php"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6c0-5 18-5 18 0s-18 5-18 0v12c0 5 18 5 18 0V6 M3 12c0 5 18 5 18 0"/></svg><span>Data Master</span></a>
+    <a href="agenda.php"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><span>Transaksi</span></a>
+    <a href="laporan.php"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v17h17 M9 15v-4m5 4V5m5 10V8"/></svg><span>Laporan</span></a>
     <div class="user"><strong><?= teks($_SESSION["nama"]) ?></strong><span>Pengurus • BEM Fakultas Teknik</span></div>
-  </header>
-
-  <nav class="tabs">
-    <a class="tab active" href="dashboard.php">Dashboard</a>
-    <a class="tab" href="kategori.php">Data Master</a>
-    <a class="tab" href="agenda.php">Transaksi</a>
-    <a class="tab" href="laporan.php">Laporan</a>
-    <a class="tab" href="keluar.php">Keluar</a>
+    <a href="keluar.php"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5"/></svg><span>Keluar</span></a>
   </nav>
+  <div class="user mobile-account"><strong><?= teks($_SESSION["nama"]) ?></strong><span>Pengurus • BEM Fakultas Teknik</span></div>
 
   <main class="page">
     <h2>Dashboard</h2>
     <p class="sub">Ringkasan agenda kegiatan organisasi.</p>
 
     <div class="stats">
-      <div class="stat"><div class="label">Total Kegiatan</div><div class="num"><?= array_sum($jumlah) ?></div><div class="desc">Seluruh kegiatan pada periode aktif</div></div>
-      <div class="stat"><div class="label">Kegiatan Terjadwal</div><div class="num"><?= $jumlah['Terjadwal'] ?></div><div class="desc">Agenda yang belum dimulai</div></div>
+      <div class="stat"><div class="label">Total Kegiatan</div><div class="num"><?= array_sum($jumlah) ?></div><div class="desc"><?= query("SELECT COUNT(*) FROM agenda WHERE EXTRACT(YEAR_MONTH FROM tanggal)=EXTRACT(YEAR_MONTH FROM CURRENT_DATE)")->fetch_row()[0] ?> kegiatan bulan ini</div></div>
+      <div class="stat"><div class="label">Kegiatan Direncanakan</div><div class="num"><?= $jumlah['Direncanakan'] ?></div><div class="desc">Agenda yang belum dimulai</div></div>
       <div class="stat"><div class="label">Kegiatan Selesai</div><div class="num"><?= $jumlah['Selesai'] ?></div><div class="desc">Agenda yang telah dilaksanakan</div></div>
       <div class="stat"><div class="label">Kegiatan Berlangsung</div><div class="num"><?= $jumlah['Berlangsung'] ?></div><div class="desc">Sedang dilaksanakan saat ini</div></div>
     </div>
 
     <section class="card">
-      <h3>Agenda terdekat</h3>
+      <h3>Agenda Terdekat</h3>
       <p class="sub">Tiga kegiatan terjadwal berikutnya dalam periode aktif.</p>
       <div class="nearest">
         <?php foreach ($dekat as $a) { ?>
@@ -57,7 +55,7 @@ $baru = query("SELECT a.*, k.nama AS kategori FROM agenda a JOIN kategori k ON a
     </section>
 
     <section class="card">
-      <h3>Kegiatan terbaru</h3>
+      <h3>Kegiatan Terbaru</h3>
       <p class="sub">Tiga kegiatan dengan tanggal terakhir pada periode aktif.</p>
       <div class="table-wrap">
         <table class="data">

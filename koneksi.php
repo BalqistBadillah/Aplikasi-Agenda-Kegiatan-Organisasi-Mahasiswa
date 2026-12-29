@@ -48,3 +48,19 @@ function tanggalIndo($tanggal) {
 function jam($waktu) {
     return date('H.i', strtotime($waktu));
 }
+const STATUS_AGENDA = ['Direncanakan','Berlangsung','Selesai','Batal'];
+const KEHADIRAN = ['Belum','Hadir','Tidak Hadir'];
+function tanggalValid($nilai) {
+    $t = DateTime::createFromFormat('!Y-m-d', $nilai);
+    return $t && $t->format('Y-m-d') === $nilai && $nilai >= '1000-01-01';
+}
+function sukses($halaman) {
+    $_SESSION['info'] = isset($_POST['hapus']) ? 'Data berhasil dihapus.' : 'Data berhasil disimpan.';
+    pindah($halaman);
+}
+function info() {
+    if (isset($_SESSION['info'])) {
+        echo '<p class="count" role="status">'.teks($_SESSION['info']).'</p>';
+        unset($_SESSION['info']);
+    }
+}

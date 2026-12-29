@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $jenis == 'kategori') {
     try {
         if (isset($_POST['hapus'])) {
             query("DELETE FROM kategori WHERE id = ?", [$id]);
-            pindah('kategori');
+            sukses('kategori');
         }
 
         $nama = trim($_POST['nama'] ?? '');
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $jenis == 'kategori') {
                   [$nama, $ket]);
         }
         if ($pesan == '') {
-            pindah('kategori');
+            sukses('kategori');
         }
     } catch (mysqli_sql_exception $e) {
         $pesan = 'Periksa data ganda atau format isian. Kategori yang dipakai agenda tidak bisa dihapus.';
@@ -47,31 +47,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $jenis == 'anggota') {
     try {
         if (isset($_POST['hapus'])) {
             query("DELETE FROM anggota WHERE id = ?", [$id]);
-            pindah('kategori');
+            sukses('kategori');
         }
 
         $nim = trim($_POST['nim'] ?? '');
         $nama = trim($_POST['nama'] ?? '');
         $prodi = trim($_POST['prodi'] ?? '');
         $telepon = trim($_POST['telepon'] ?? '');
+        $jabatan = trim($_POST['jabatan'] ?? '');
         $email = trim($_POST['email'] ?? '');
-        if (in_array('', [$nim, $nama, $prodi, $telepon, $email], true)) {
+        if (in_array('', [$nim, $nama, $prodi, $telepon, $jabatan, $email], true)) {
             $pesan = 'Lengkapi semua kolom wajib.';
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $pesan = 'Email tidak valid.';
         } elseif ($id > 0) {
-            query("UPDATE anggota SET nim = ?, nama = ?, prodi = ?, telepon = ?, email = ? WHERE id = ?",
-                  [$nim, $nama, $prodi, $telepon, $email, $id]);
+            query("UPDATE anggota SET nim = ?, nama = ?, prodi = ?, telepon = ?, jabatan = ?, email = ? WHERE id = ?",
+                  [$nim, $nama, $prodi, $telepon, $jabatan, $email, $id]);
         } else {
-            query("INSERT INTO anggota (nim, nama, prodi, telepon, email)
-                   VALUES (?, ?, ?, ?, ?)",
-                  [$nim, $nama, $prodi, $telepon, $email]);
+            query("INSERT INTO anggota (nim, nama, prodi, telepon, jabatan, email)
+                   VALUES (?, ?, ?, ?, ?, ?)",
+                  [$nim, $nama, $prodi, $telepon, $jabatan, $email]);
         }
         if ($pesan == '') {
-            pindah('kategori');
+            sukses('kategori');
         }
     } catch (mysqli_sql_exception $e) {
-        $pesan = 'Periksa data ganda atau format isian. Kategori yang dipakai agenda tidak bisa dihapus.';
+        $pesan = 'Periksa NIM dan isian. Anggota yang menjadi PIC atau peserta tidak bisa dihapus.';
     }
 }
 
@@ -79,7 +80,9 @@ $editanggota = [];
 if ($jenis == 'anggota' && $id > 0) {
     $editanggota = mysqli_fetch_assoc(query("SELECT * FROM anggota WHERE id = ?", [$id]));
 }
-$anggotaList = query("SELECT * FROM anggota ORDER BY id");
+$kata = trim($_GET['anggota'] ?? '');
+$like = "%$kata%";
+$anggotaList = query("SELECT * FROM anggota WHERE nim LIKE ? OR nama LIKE ? OR jabatan LIKE ? OR prodi LIKE ? ORDER BY nama", [$like,$like,$like,$like]);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -87,24 +90,22 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY id");
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data Master • Aplikasi Agenda Kegiatan Organisasi Mahasiswa</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=ma08-rail1">
 </head>
-<body data-module="kategori">
-  <header class="topbar">
-    <h1>Aplikasi Agenda Kegiatan Organisasi Mahasiswa</h1>
+<body class="workspace" data-module="kategori">
+  <nav class="rail" aria-label="Menu utama">
+    <h1><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><span>Agenda<small>Organisasi Mahasiswa</small></span></h1>
+    <a href="dashboard.php"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Dashboard</span></a>
+    <a href="kategori.php" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6c0-5 18-5 18 0s-18 5-18 0v12c0 5 18 5 18 0V6 M3 12c0 5 18 5 18 0"/></svg><span>Data Master</span></a>
+    <a href="agenda.php"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><span>Transaksi</span></a>
+    <a href="laporan.php"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v17h17 M9 15v-4m5 4V5m5 10V8"/></svg><span>Laporan</span></a>
     <div class="user"><strong><?= teks($_SESSION["nama"]) ?></strong><span>Pengurus • BEM Fakultas Teknik</span></div>
-  </header>
-
-  <nav class="tabs">
-    <a class="tab" href="dashboard.php">Dashboard</a>
-    <a class="tab active" href="kategori.php">Data Master</a>
-    <a class="tab" href="agenda.php">Transaksi</a>
-    <a class="tab" href="laporan.php">Laporan</a>
-    <a class="tab" href="keluar.php">Keluar</a>
+    <a href="keluar.php"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5"/></svg><span>Keluar</span></a>
   </nav>
+  <div class="user mobile-account"><strong><?= teks($_SESSION["nama"]) ?></strong><span>Pengurus • BEM Fakultas Teknik</span></div>
 
   <main class="page" data-page="master">
-    <h2>Data Master</h2>
+    <?php info(); ?><h2>Data Master</h2>
     <p class="sub">Kelola kategori kegiatan dan data anggota.</p>
     <section class="card" data-collection="kategori">
       <h3>Kategori Kegiatan</h3>
@@ -171,10 +172,14 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY id");
     </section>
 
     <section class="card" data-collection="anggota">
-      <h3>Data Anggota</h3>
+      <h3 id="anggota">Data Anggota</h3>
+      <form action="kategori.php#anggota" class="actions">
+        <input class="grow" name="anggota" aria-label="Cari anggota" placeholder="NIM, nama, prodi, atau jabatan" value="<?= teks($kata) ?>">
+        <button class="btn">Cari</button><a class="btn" href="kategori.php#anggota">Reset</a>
+      </form>
       <div class="table-wrap">
         <table class="data">
-          <thead><tr><th scope="col">NIM</th><th scope="col">Nama</th><th scope="col">Prodi</th><th scope="col">Nomor Telepon</th><th scope="col">Email</th><th scope="col">Aksi</th></tr></thead>
+          <thead><tr><th scope="col">NIM</th><th scope="col">Nama</th><th scope="col">Prodi</th><th scope="col">Nomor Telepon</th><th>Jabatan</th><th scope="col">Email</th><th scope="col">Aksi</th></tr></thead>
           <tbody>
           <?php foreach ($anggotaList as $baris) { ?>
             <tr>
@@ -182,7 +187,7 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY id");
               <td><?= teks($baris['nama']) ?></td>
               <td><?= teks($baris['prodi']) ?></td>
               <td><?= teks($baris['telepon']) ?></td>
-              <td><?= teks($baris['email']) ?></td>
+              <td><?= teks($baris['jabatan']) ?></td><td><?= teks($baris['email']) ?></td>
               <td class="aksi">
                 <form method="get" action="#form-anggota" style="display:inline">
                   <input type="hidden" name="jenis" value="anggota">
@@ -198,7 +203,7 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY id");
             </tr>
           <?php } ?>
           <?php if (mysqli_num_rows($anggotaList) == 0) { ?>
-            <tr><td colspan="6">Belum ada data anggota.</td></tr>
+            <tr><td colspan="7">Data tidak ditemukan.</td></tr>
           <?php } ?>
           </tbody>
         </table>
@@ -224,6 +229,10 @@ $anggotaList = query("SELECT * FROM anggota ORDER BY id");
           <div class="field">
             <label for="telepon">Nomor Telepon</label>
             <input type="tel" id="telepon" name="telepon" required value="<?= teks($editanggota['telepon'] ?? '') ?>">
+          </div>
+          <div class="field">
+            <label for="jabatan">Jabatan</label>
+            <input id="jabatan" name="jabatan" maxlength="50" required value="<?= teks($editanggota['jabatan'] ?? 'Anggota') ?>">
           </div>
           <div class="field">
             <label for="email">Email</label>
